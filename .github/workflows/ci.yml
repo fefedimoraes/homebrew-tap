@@ -1,0 +1,16 @@
+name: Style
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+jobs:
+  style:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check cask style
+        run: brew style Casks/

@@ -7,24 +7,31 @@ cask "centerd" do
   desc "Jump to apps and windows with keyboard shortcuts, centering the mouse cursor"
   homepage "https://github.com/fefedimoraes/centerd"
 
+  livecheck do
+    url :url
+    strategy :github_latest
+  end
+
   depends_on macos: :sonoma
 
   app "centerd.app"
 
-  # The app is self-signed, not notarized, so Gatekeeper would otherwise block it.
-  # Strip the quarantine attribute on install so it launches without the "damaged /
-  # cannot be opened" prompt. Users who prefer to vet it themselves can instead run
-  # `brew install --cask --no-quarantine centerd`.
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/centerd.app"],
-                   sudo: false
+  # The app is self-signed rather than Apple-notarized, so Gatekeeper would otherwise
+  # block launch with a "damaged / cannot be opened" prompt. Strip the quarantine
+  # attribute on install.
+  postflight_steps do
+    run "/usr/bin/xattr",
+        args: ["-dr", "com.apple.quarantine", "{{appdir}}/centerd.app"]
   end
 
   uninstall quit: "com.fefedimoraes.centerd"
 
   zap trash: [
-    "~/.config/centerd/config.json",
-    "~/Library/Preferences/com.fefedimoraes.centerd.plist",
-  ]
+        "~/.config/centerd/centerd.toml",
+        "~/.config/centerd/config.json",
+        "~/Library/Caches/com.fefedimoraes.centerd",
+        "~/Library/Preferences/com.fefedimoraes.centerd.plist",
+        "~/Library/Saved Application State/com.fefedimoraes.centerd.savedState",
+      ],
+      rmdir: "~/.config/centerd"
 end
