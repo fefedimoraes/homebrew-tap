@@ -1,6 +1,6 @@
 cask "centerd" do
-  version "0.1.1"
-  sha256 "d95ae1fba053a0196e40de44a45f5700cac675c209cb32d34f7b473b4531b7f0"
+  version "0.2.0"
+  sha256 "0b4632888679976717e096deb5f8cc05474a211f69aef48d0e4a220b41d7001d"
 
   url "https://github.com/fefedimoraes/centerd/releases/download/v#{version}/centerd-#{version}.zip"
   name "centerd"
